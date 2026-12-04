@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: poultry-farm
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm run install:all && npm run build && npm --prefix server run warm:mongo
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: JWT_SECRET
+        generateValue: true
